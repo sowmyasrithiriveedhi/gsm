@@ -1,0 +1,6 @@
+{
+  "name": "Gopal Sewing Machines",
+  "description": "Trusted sewing machine dealership in Nellore since 1989 offering home, industrial, and embroidery machines, genuine spare parts, and repair services.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
