@@ -15,7 +15,7 @@
   --color-on-surface-muted: #454747;
   --color-outline: #E2E2E2;
   --color-outline-strong: #C6C6C7;
-  --color-whatsapp: #15803D;
+  --color-whatsapp: #25D366;
   --color-on-whatsapp: #FFFFFF;
   --color-success: #15803D;
   --color-on-success: #FFFFFF;
@@ -85,6 +85,14 @@
     html {
       scroll-behavior: auto;
     }
+  }
+}
+
+@utility no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
   }
 }
 

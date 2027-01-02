@@ -73,11 +73,22 @@ function serializeRoute(route: AppRoute): string {
   }
 }
 
+function shouldPlayIntroOnLoad(): boolean {
+  if (typeof window === 'undefined') return false;
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('intro') === '1') return true;
+  try {
+    return sessionStorage.getItem('gsm_intro_played') !== '1';
+  } catch {
+    return true;
+  }
+}
+
 export default function App() {
   const [route, setRoute] = useState<AppRoute>(() =>
     typeof window !== 'undefined' ? parseHashRoute() : { page: 'home' }
   );
-  const [showIntro, setShowIntro] = useState(false);
+  const [showIntro, setShowIntro] = useState<boolean>(shouldPlayIntroOnLoad);
   const [introReplayKey, setIntroReplayKey] = useState(0);
 
   useEffect(() => {
@@ -93,28 +104,23 @@ export default function App() {
     const params = new URLSearchParams(window.location.search);
     const forceReplay = params.get('intro') === '1';
 
-    let alreadyPlayed = false;
-    try {
-      alreadyPlayed = sessionStorage.getItem('gsm_intro_played') === '1';
-    } catch {
-      alreadyPlayed = false;
-    }
-
-    if (forceReplay || !alreadyPlayed) {
+    if (showIntro || forceReplay) {
       try {
         sessionStorage.setItem('gsm_intro_played', '1');
       } catch {
         // Ignore storage errors in sandboxed iframes
       }
-      if (forceReplay && window.history && window.history.replaceState) {
-        try {
-          window.history.replaceState({}, '', window.location.pathname + window.location.hash);
-        } catch {
-          // Ignore history errors
-        }
-      }
-      setShowIntro(true);
     }
+
+    if (forceReplay && window.history && window.history.replaceState) {
+      try {
+        window.history.replaceState({}, '', window.location.pathname + window.location.hash);
+      } catch {
+        // Ignore history errors
+      }
+    }
+    // Only record session flag and clean query param on initial mount
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const handleNavigate = useCallback((next: AppRoute) => {

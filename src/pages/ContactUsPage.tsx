@@ -1,8 +1,9 @@
 import { useState, type FormEvent } from 'react';
-import { CheckCircle2, Clock, MapPin, MessageCircle, Navigation, Phone } from 'lucide-react';
+import { CheckCircle2, Clock, MapPin, Navigation, Phone } from 'lucide-react';
 import { buildWhatsAppUrl, STORE_INFO } from '../data/catalog';
 import type { AppRoute } from '../components/Layout';
 import { Reveal } from '../components/Reveal';
+import { WhatsAppIcon } from '../components/WhatsAppIcon';
 
 interface ContactUsPageProps {
   onNavigate: (route: AppRoute) => void;
@@ -113,10 +114,7 @@ export function ContactUsPage({ onNavigate }: ContactUsPageProps) {
               </div>
 
               <div className="flex items-start gap-3">
-                <MessageCircle
-                  className="mt-0.5 h-5 w-5 shrink-0 text-whatsapp"
-                  aria-hidden="true"
-                />
+                <WhatsAppIcon variant="badge" className="mt-0.5 h-5 w-5 shrink-0" />
                 <div>
                   <p className="font-body text-label-sm font-bold text-on-surface-muted">
                     WhatsApp (Placeholder)
@@ -158,7 +156,7 @@ export function ContactUsPage({ onNavigate }: ContactUsPageProps) {
                   rel="noopener noreferrer"
                   className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md bg-whatsapp px-5 py-2.5 font-body text-label-lg font-bold text-on-whatsapp hover:opacity-90"
                 >
-                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  <WhatsAppIcon className="h-4 w-4 shrink-0" />
                   <span>Chat on WhatsApp</span>
                 </a>
               </div>
@@ -199,7 +197,7 @@ export function ContactUsPage({ onNavigate }: ContactUsPageProps) {
                         rel="noopener noreferrer"
                         className="inline-flex min-h-[40px] w-fit items-center gap-2 rounded-md bg-whatsapp px-4 py-2 font-body text-label-sm font-bold text-on-whatsapp hover:opacity-90"
                       >
-                        <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                        <WhatsAppIcon className="h-4 w-4 shrink-0" />
                         <span>Send on WhatsApp</span>
                       </a>
                     </div>

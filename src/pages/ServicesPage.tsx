@@ -2,7 +2,6 @@ import { useState, type FormEvent } from 'react';
 import {
   CheckCircle2,
   Cog,
-  MessageCircle,
   Settings,
   SlidersHorizontal,
   Wrench,
@@ -10,6 +9,7 @@ import {
 import { buildWhatsAppUrl, SERVICES } from '../data/catalog';
 import type { AppRoute } from '../components/Layout';
 import { Reveal, StaggerGroup, StaggerItem } from '../components/Reveal';
+import { WhatsAppIcon } from '../components/WhatsAppIcon';
 
 interface ServicesPageProps {
   onNavigate: (route: AppRoute) => void;
@@ -161,7 +161,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                       rel="noopener noreferrer"
                       className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-md bg-whatsapp px-4 py-2 font-body text-label-sm font-bold text-on-whatsapp hover:opacity-90"
                     >
-                      <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                      <WhatsAppIcon className="h-4 w-4 shrink-0" />
                       <span>Ask on WhatsApp</span>
                     </a>
                   </div>
@@ -205,7 +205,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                       rel="noopener noreferrer"
                       className="inline-flex min-h-[40px] w-fit items-center gap-2 rounded-md bg-whatsapp px-4 py-2 font-body text-label-sm font-bold text-on-whatsapp hover:opacity-90"
                     >
-                      <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                      <WhatsAppIcon className="h-4 w-4 shrink-0" />
                       <span>Send Request via WhatsApp</span>
                     </a>
                   </div>

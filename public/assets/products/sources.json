@@ -1,0 +1,308 @@
+{
+  "jack-a3c": {
+    "localPath": "/assets/products/industrial/jack-a3c.webp",
+    "matchedModel": "Jack A3C-C",
+    "dimensions": "768x960",
+    "bytes": 16354,
+    "sourceUrl": "https://balajisewing.com/wp-content/uploads/2026/05/a3c.png",
+    "sourcePage": "https://balajisewing.com/product/jack-a3c-c/",
+    "sourceSite": "balajisewing.com (authorized Jack dealer)"
+  },
+  "singer-9900-h": {
+    "localPath": "/assets/products/industrial/singer-9900-h.webp",
+    "matchedModel": "SINGER 9900H-Y (Large Hook)",
+    "dimensions": "960x960",
+    "bytes": 16718,
+    "sourceUrl": "https://shop.singerindia.com/wp-content/uploads/sites/2/2025/02/9900H-Y-Large-Hook.jpg",
+    "sourcePage": "https://shop.singerindia.com/product/9900h-y-large-hook/",
+    "sourceSite": "shop.singerindia.com (official)"
+  },
+  "zoje-a6000": {
+    "localPath": "/assets/products/industrial/zoje-a6000.webp",
+    "matchedModel": "Zoje A6000",
+    "dimensions": "960x960",
+    "bytes": 18898,
+    "sourceUrl": "https://www.zoje.com/static/upload/image/20250902/1756780817509379.jpg",
+    "sourcePage": "https://www.zoje.com/",
+    "sourceSite": "zoje.com (official)"
+  },
+  "daisen-dsz2": {
+    "localPath": "/assets/products/industrial/daisen-dsz2.webp",
+    "matchedModel": "Daisen DS-Z2",
+    "dimensions": "960x640",
+    "bytes": 39854,
+    "sourceUrl": "https://daisen.in/wp-content/uploads/2026/09/DAISEN-Z2-shadow-1024x683.webp",
+    "sourcePage": "https://daisen.in/single-needle-machines/",
+    "sourceSite": "daisen.in (official)"
+  },
+  "usha-marvella": {
+    "localPath": "/assets/products/domestic/usha-marvella.webp",
+    "matchedModel": "Usha Janome Marvela",
+    "dimensions": "900x900",
+    "bytes": 28708,
+    "sourceUrl": "https://i0.wp.com/sewingbangalore.com/wp-content/uploads/2020/06/Marvela-pink-1.jpg?fit=900%2C900&ssl=1",
+    "sourcePage": "https://sewingbangalore.com/product/usha-marvella-pink-automatic-sewing-machine",
+    "sourceSite": "sewingbangalore.com (authorized Usha dealer)"
+  },
+  "usha-stitch-queen": {
+    "localPath": "/assets/products/domestic/usha-stitch-queen.webp",
+    "matchedModel": "Usha Stitch Queen",
+    "dimensions": "900x900",
+    "bytes": 20020,
+    "sourceUrl": "https://i0.wp.com/sewingbangalore.com/wp-content/uploads/2020/06/stitch-queen_WITH-MOTOR.jpg?fit=900%2C900&ssl=1",
+    "sourcePage": "https://sewingbangalore.com/product/usha-janome-stitch-queen-foot-sewing-machine",
+    "sourceSite": "sewingbangalore.com (authorized Usha dealer)"
+  },
+  "usha-excella": {
+    "localPath": "/assets/products/domestic/usha-excella.webp",
+    "matchedModel": "Usha Janome Excella DLX",
+    "dimensions": "900x900",
+    "bytes": 59128,
+    "sourceUrl": "https://i0.wp.com/sewingbangalore.com/wp-content/uploads/2020/06/excella-dlx.jpg?fit=900%2C900&ssl=1",
+    "sourcePage": "https://sewingbangalore.com/product/usha-excella-dlx-automatic-sewing-machine",
+    "sourceSite": "sewingbangalore.com (authorized Usha dealer)"
+  },
+  "singer-8280": {
+    "localPath": "/assets/products/domestic/singer-8280.webp",
+    "matchedModel": "Singer 8280",
+    "dimensions": "700x520",
+    "bytes": 14636,
+    "sourceUrl": "https://www.singerco.co.uk/imgsproducts/compact/8280.jpg",
+    "sourcePage": "https://www.singerco.co.uk/",
+    "sourceSite": "singerco.co.uk (official)"
+  },
+  "singer-1409": {
+    "localPath": "/assets/products/domestic/singer-1409.webp",
+    "matchedModel": "SINGER Promise FM 1409",
+    "dimensions": "960x960",
+    "bytes": 21542,
+    "sourceUrl": "https://shop.singerindia.com/wp-content/uploads/sites/2/2025/01/SINGER-Promise-FM-1409.jpg",
+    "sourcePage": "https://shop.singerindia.com/product/singer-promise-fm-1409/",
+    "sourceSite": "shop.singerindia.com (official)"
+  },
+  "meritt-workmate": {
+    "localPath": "/assets/products/tailoring/meritt-workmate.webp",
+    "matchedModel": "Merritt Workmate",
+    "dimensions": "960x960",
+    "bytes": 54756,
+    "sourceUrl": "https://shop.singerindia.com/wp-content/uploads/sites/2/2025/03/Merritt-Workmate-head-with-indian-hook-set-new.jpg",
+    "sourcePage": "https://shop.singerindia.com/product/merritt-workmate-head-with-indian-h-set-new/",
+    "sourceSite": "shop.singerindia.com (official)"
+  },
+  "usha-craftmaster": {
+    "localPath": "/assets/products/tailoring/usha-craftmaster.webp",
+    "matchedModel": "Usha Craft Master Deluxe",
+    "dimensions": "699x639",
+    "bytes": 21280,
+    "sourceUrl": "https://i0.wp.com/sewingbangalore.com/wp-content/uploads/2024/11/usha-craft-master.jpg?fit=699%2C639&ssl=1",
+    "sourcePage": "https://sewingbangalore.com/product/usha-sewing-machine-craft-master-deluxe",
+    "sourceSite": "sewingbangalore.com (authorized Usha dealer)"
+  },
+  "usha-memory-craft-550e": {
+    "localPath": "/assets/products/embroidery/usha-memory-craft-550e.webp",
+    "matchedModel": "Usha Janome Memory Craft 550E",
+    "dimensions": "600x600",
+    "bytes": 15656,
+    "sourceUrl": "https://i0.wp.com/sewingbangalore.com/wp-content/uploads/2022/06/Usha-sew-mc-1.jpg",
+    "sourcePage": "https://sewingbangalore.com/product/usha-janome-memory-craft-550e",
+    "sourceSite": "sewingbangalore.com (authorized Usha dealer)"
+  },
+  "hsw-embroidery-model-1": {
+    "localPath": "/assets/products/embroidery/hsw-1216-ultra.webp",
+    "matchedModel": "HSW 1216 Ultra",
+    "dimensions": "960x960",
+    "bytes": 37694,
+    "sourceUrl": "https://hswindia.com/storage/machine/machine_6a6499acc0a9f.png",
+    "sourcePage": "https://hswindia.com/machine-details/hsw1216-ultra",
+    "sourceSite": "hswindia.com (official)"
+  },
+  "hsw-embroidery-model-2": {
+    "localPath": "/assets/products/embroidery/hsw-2032-ultra.webp",
+    "matchedModel": "HSW 2032 Ultra",
+    "dimensions": "960x960",
+    "bytes": 67036,
+    "sourceUrl": "https://hswindia.com/storage/machine/machine_6a6499ba549ec.png",
+    "sourcePage": "https://hswindia.com/machine-details/hsw2032-ultra",
+    "sourceSite": "hswindia.com (official)"
+  },
+  "hsw-embroidery-model-3": {
+    "localPath": "/assets/products/embroidery/hsw-2032-turbo-15.webp",
+    "matchedModel": "HSW 2032 Turbo 1.5",
+    "dimensions": "960x960",
+    "bytes": 52512,
+    "sourceUrl": "https://hswindia.com/storage/machine/machine_6a64970e5a0d6.png",
+    "sourcePage": "https://hswindia.com/machine-details/hsw2032-turbo-15",
+    "sourceSite": "hswindia.com (official)"
+  },
+  "hsw-embroidery-model-4": {
+    "localPath": "/assets/products/embroidery/hsw-1216-neo.webp",
+    "matchedModel": "HSW 1216 Neo",
+    "dimensions": "960x960",
+    "bytes": 46008,
+    "sourceUrl": "https://hswindia.com/storage/machine/machine_6a649b073de01.png",
+    "sourcePage": "https://hswindia.com/machine-details/hsw1216-neo",
+    "sourceSite": "hswindia.com (official)"
+  },
+  "merit-overlock": {
+    "localPath": "/assets/products/overlock/merit-overlock.webp",
+    "matchedModel": "Merritt Finedge 181MA00 Overlock",
+    "dimensions": "960x960",
+    "bytes": 57182,
+    "sourceUrl": "https://shop.singerindia.com/wp-content/uploads/sites/2/2025/03/Merritt-Finedge.jpg",
+    "sourcePage": "https://shop.singerindia.com/product/merritt-finedge-head/",
+    "sourceSite": "shop.singerindia.com (official)"
+  },
+  "revo-single-needle-bag-closer": {
+    "localPath": "/assets/products/bag-closer/revo-single-needle-bag-closer.webp",
+    "matchedModel": "Revo DA Single Needle Bag Closer",
+    "dimensions": "800x800",
+    "bytes": 25084,
+    "sourceUrl": "https://revoindia.com/wp-content/uploads/2025/03/da.jpg",
+    "sourcePage": "https://revoindia.com/product/revo-bag-closer-sewing-machine-compact-single-needle-single-thread-da/",
+    "sourceSite": "revoindia.com (official)"
+  },
+  "revo-double-needle-bag-closer": {
+    "localPath": "/assets/products/bag-closer/revo-double-needle-bag-closer.webp",
+    "matchedModel": "Revo DAD Double Needle Bag Closer",
+    "dimensions": "800x800",
+    "bytes": 23784,
+    "sourceUrl": "https://revoindia.com/wp-content/uploads/2025/03/dad.jpg",
+    "sourcePage": "https://revoindia.com/product/revo-bag-closer-sewing-machine-heavy-duty-twin-needle-two-thread-dad/",
+    "sourceSite": "revoindia.com (official)"
+  },
+  "usha-usb-5": {
+    "localPath": "/assets/products/industrial/usha-usb-5.webp",
+    "matchedModel": "Usha US-B5 Trimmer Industrial Lockstitch",
+    "dimensions": "554x554",
+    "bytes": 10682,
+    "sourceUrl": "https://5.imimg.com/data5/ANDROID/Default/2026/10/653637653/EQ/ON/FH/207993217/prod-20261015-2231054088975673984741330-jpg-1000x1000.jpg",
+    "sourcePage": "https://www.indiamart.com/proddetail/ushausb5-trimmer-industrial-lockstitch-sewing-machine-2860007688088.html",
+    "sourceSite": "IndiaMART seller listing (commercial reuse permission confirmation recommended)"
+  },
+  "usha-magic-master": {
+    "localPath": "/assets/products/tailoring/usha-magic-master.webp",
+    "matchedModel": "Usha Magic Master Zig-Zag",
+    "dimensions": "960x960",
+    "bytes": 40372,
+    "sourceUrl": "https://www.bestomart.com/cdn/shop/files/1000131510.jpg?v=1716799469",
+    "sourcePage": "https://www.bestomart.com/",
+    "sourceSite": "bestomart.com (retailer listing; commercial reuse permission confirmation recommended)"
+  },
+  "sanaxo-zig-zag": {
+    "localPath": "/assets/products/tailoring/sanaxo-zig-zag.webp",
+    "matchedModel": "Snaxo Zig-Zag Chain Machine",
+    "dimensions": "500x500",
+    "bytes": 23964,
+    "sourceUrl": "https://2.imimg.com/data2/NY/JK/MY-1908057/zig-zag-chain-500x500.jpg",
+    "sourcePage": "https://www.indiamart.com/snaxo-engineersludhiana/",
+    "sourceSite": "IndiaMART verified manufacturer profile — Snaxo Engineers (ID 1908057); permission confirmation recommended"
+  },
+  "ranew-zig-zag": {
+    "localPath": "/assets/products/tailoring/ranew-zig-zag.webp",
+    "matchedModel": "Ranew 130 DX Zig-Zag",
+    "dimensions": "960x625",
+    "bytes": 80438,
+    "sourceUrl": "https://5.imimg.com/data5/SELLER/Default/2022/11/WT/OL/VV/133315358/ranew-zig-zag-sewing-machine-1000x1000.jpg",
+    "sourcePage": "https://www.indiamart.com/ (seller ID 133315358)",
+    "sourceSite": "IndiaMART seller listing (commercial reuse permission confirmation recommended)"
+  },
+  "ume-embroidery-model-3": {
+    "localPath": "/assets/products/embroidery/ume-embroidery-model-3.webp",
+    "matchedModel": "UME compact tabletop 9-needle single-head",
+    "dimensions": "908x964",
+    "bytes": 49138,
+    "sourceUrl": "https://umeindia.in/assets/images/machines/GVR08796.png",
+    "sourcePage": "https://umeindia.in/",
+    "sourceSite": "umeindia.in (official manufacturer)"
+  },
+  "ume-embroidery-model-4": {
+    "localPath": "/assets/products/embroidery/ume-embroidery-model-4.webp",
+    "matchedModel": "UME single-head 12-needle with sequin & bead attachments",
+    "dimensions": "964x925",
+    "bytes": 55152,
+    "sourceUrl": "https://umeindia.in/assets/images/machines/GVR08647.png",
+    "sourcePage": "https://umeindia.in/",
+    "sourceSite": "umeindia.in (official manufacturer)"
+  },
+  "pallus-embroidery-model-1": {
+    "localPath": "/assets/products/embroidery/pallus-embroidery-model-1.webp",
+    "matchedModel": "Pallus Basic Model Single-Head",
+    "dimensions": "800x960",
+    "bytes": 72088,
+    "sourceUrl": "https://5.imimg.com/data5/SELLER/Default/2025/12/565996343/CX/YW/YY/29515777/pallus-basic-model-single-head-embroidery-machine-1000x1000.jpeg",
+    "sourcePage": "https://www.indiamart.com/ (Pallu's Embriodery verified seller ID 29515777)",
+    "sourceSite": "IndiaMART verified manufacturer/seller profile — Pallu's Embriodery (showroom photo; permission confirmation recommended)"
+  },
+  "pallus-embroidery-model-2": {
+    "localPath": "/assets/products/embroidery/pallus-embroidery-model-2.webp",
+    "matchedModel": "Pallus Classic Model Single-Head",
+    "dimensions": "875x960",
+    "bytes": 71334,
+    "sourceUrl": "https://5.imimg.com/data5/SELLER/Default/2025/12/565997385/WP/WZ/ON/29515777/pallus-classic-model-single-head-embroidery-machine-1000x1000.jpeg",
+    "sourcePage": "https://www.indiamart.com/ (Pallu's Embriodery verified seller ID 29515777)",
+    "sourceSite": "IndiaMART verified manufacturer/seller profile — Pallu's Embriodery (permission confirmation recommended)"
+  },
+  "pallus-embroidery-model-3": {
+    "localPath": "/assets/products/embroidery/pallus-embroidery-model-3.webp",
+    "matchedModel": "Pallus Butterfly Model Single-Head",
+    "dimensions": "877x960",
+    "bytes": 62244,
+    "sourceUrl": "https://5.imimg.com/data5/SELLER/Default/2025/12/565996841/FE/BG/QG/29515777/pallus-butterfly-model-single-head-embroidery-machine-1000x1000.jpeg",
+    "sourcePage": "https://www.indiamart.com/ (Pallu's Embriodery verified seller ID 29515777)",
+    "sourceSite": "IndiaMART verified manufacturer/seller profile — Pallu's Embriodery (permission confirmation recommended)"
+  },
+  "pallus-embroidery-model-4": {
+    "localPath": "/assets/products/embroidery/pallus-embroidery-model-4.webp",
+    "matchedModel": "Pallus Heavy Body Pro Single-Head",
+    "dimensions": "640x960",
+    "bytes": 36994,
+    "sourceUrl": "https://5.imimg.com/data5/SELLER/Default/2025/12/565995192/KO/AO/DX/29515777/pallus-heavy-body-pro-single-head-embroidery-machine-1000x1000.jpeg",
+    "sourcePage": "https://www.indiamart.com/ (Pallu's Embriodery verified seller ID 29515777)",
+    "sourceSite": "IndiaMART verified manufacturer/seller profile — Pallu's Embriodery (permission confirmation recommended)"
+  },
+  "sanaxo-overlock": {
+    "localPath": "/assets/products/overlock/sanaxo-overlock.webp",
+    "matchedModel": "Snaxo Overlock Model 81-6",
+    "dimensions": "500x500",
+    "bytes": 26174,
+    "sourceUrl": "https://2.imimg.com/data2/BW/UV/MY-1908057/6-1000x1000.jpg",
+    "sourcePage": "https://www.indiamart.com/proddetail/overlock-machine-model-81-6-1461720048.html",
+    "sourceSite": "IndiaMART verified manufacturer profile — Snaxo Engineers (ID 1908057); permission confirmation recommended"
+  },
+  "ranew-overlock": {
+    "localPath": "/assets/products/overlock/ranew-overlock.webp",
+    "matchedModel": "Ranew 81K Overlock",
+    "dimensions": "431x415",
+    "bytes": 23256,
+    "sourceUrl": "https://5.imimg.com/data5/RN/QG/IW/SELLER-14230167/overlock-81k-1000x1000.jpg",
+    "sourcePage": "https://www.indiamart.com/ (seller ID 14230167)",
+    "sourceSite": "IndiaMART seller listing (decorative frame cropped; commercial reuse permission confirmation recommended)"
+  },
+  "meritt-tailor-deluxe": {
+    "localPath": "/assets/products/tailoring/meritt-tailor-deluxe.webp",
+    "matchedModel": "Meritt Tailor Deluxe (user-supplied attachment; oval badge reads Tailor Master)",
+    "dimensions": "644x502",
+    "bytes": 22538,
+    "sourceUrl": "/assets/aistudio/image_85abbd1f.png",
+    "sourcePage": "User attachment",
+    "sourceSite": "Provided directly by user (corner icon removed and converted to WebP)"
+  },
+  "ahuja-overlock": {
+    "localPath": "/assets/products/overlock/ahuja-overlock.webp",
+    "matchedModel": "Ahuja Overlock (user-supplied attachment; machine badge reads GAMCO)",
+    "dimensions": "545x480",
+    "bytes": 20372,
+    "sourceUrl": "/assets/aistudio/image_bbb4fb18.png",
+    "sourcePage": "User attachment",
+    "sourceSite": "Provided directly by user (left corner icon cropped and converted to WebP)"
+  },
+  "usha-zig-zag": {
+    "localPath": "/assets/products/tailoring/usha-zig-zag.webp",
+    "matchedModel": "Usha Zig Zag (user-supplied attachment)",
+    "dimensions": "645x471",
+    "bytes": 30352,
+    "sourceUrl": "/assets/aistudio/image_737dbbe3.png",
+    "sourcePage": "User attachment",
+    "sourceSite": "Provided directly by user (right edge strip trimmed and converted to WebP)"
+  }
+}

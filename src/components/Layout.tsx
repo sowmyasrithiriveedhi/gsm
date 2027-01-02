@@ -4,7 +4,6 @@ import {
   ExternalLink,
   MapPin,
   Menu,
-  MessageCircle,
   Phone,
   Search,
   X,
@@ -16,6 +15,7 @@ import {
 } from '../data/catalog';
 import type { CatalogueCategory } from '../data/products';
 import { SafeImage } from './SafeImage';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 export type AppRoute =
   | { page: 'home' }
@@ -187,7 +187,7 @@ export function Layout({ route, onNavigate, onReplayIntro, children }: LayoutPro
               aria-label="WhatsApp Enquiry"
               className="inline-flex h-10 w-10 items-center justify-center rounded-md bg-whatsapp text-on-whatsapp transition-opacity duration-150 hover:opacity-90"
             >
-              <MessageCircle className="h-5 w-5" aria-hidden="true" />
+              <WhatsAppIcon className="h-5 w-5" />
             </a>
 
             <button
@@ -348,7 +348,7 @@ export function Layout({ route, onNavigate, onReplayIntro, children }: LayoutPro
                 </a>
               </li>
               <li className="flex items-center gap-2">
-                <MessageCircle className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                <WhatsAppIcon variant="badge" className="h-4 w-4 shrink-0" />
                 <span>WhatsApp: {STORE_INFO.phoneDisplay}</span>
               </li>
               <li>
@@ -385,7 +385,7 @@ export function Layout({ route, onNavigate, onReplayIntro, children }: LayoutPro
         aria-label="Chat on WhatsApp"
         className="fixed right-5 bottom-5 z-40 inline-flex min-h-[48px] items-center gap-2 rounded-full bg-whatsapp px-4 py-3 text-on-whatsapp shadow-lg transition-transform duration-150 hover:scale-[1.03] hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-whatsapp focus-visible:ring-offset-2"
       >
-        <MessageCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
+        <WhatsAppIcon className="h-5 w-5 shrink-0" />
         <span className="hidden font-body text-label-lg font-bold sm:inline">
           WhatsApp Enquiry
         </span>

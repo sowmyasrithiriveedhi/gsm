@@ -1,4 +1,4 @@
-import { ArrowLeft, CheckCircle2, MessageCircle, Phone } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, Phone } from 'lucide-react';
 import { getProductWhatsAppUrl, STORE_CONFIG } from '../config/store';
 import {
   formatProductPrice,
@@ -9,6 +9,7 @@ import type { AppRoute } from '../components/Layout';
 import { ProductCard } from '../components/ProductCard';
 import { ProductImageGallery } from '../components/ProductImageGallery';
 import { Reveal, StaggerGroup, StaggerItem } from '../components/Reveal';
+import { WhatsAppIcon } from '../components/WhatsAppIcon';
 
 interface ProductDetailsPageProps {
   slug: string;
@@ -170,7 +171,7 @@ export function ProductDetailsPage({ slug, onNavigate }: ProductDetailsPageProps
                 rel="noopener noreferrer"
                 className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-md bg-whatsapp px-5 py-3 font-body text-label-lg font-bold text-on-whatsapp transition-opacity hover:opacity-90 whitespace-nowrap"
               >
-                <MessageCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
+                <WhatsAppIcon className="h-5 w-5 shrink-0" />
                 <span>WhatsApp Enquiry</span>
               </a>
               <a

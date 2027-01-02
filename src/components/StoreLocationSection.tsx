@@ -1,6 +1,7 @@
-import { MapPin, MessageCircle, Navigation, Phone } from 'lucide-react';
+import { MapPin, Navigation, Phone } from 'lucide-react';
 import { STORE_INFO } from '../data/catalog';
 import { Reveal } from './Reveal';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 interface StoreLocationSectionProps {
   onSendEnquiry: () => void;
@@ -47,10 +48,7 @@ export function StoreLocationSection({
                 </div>
               </div>
               <div className="flex items-start gap-3">
-                <MessageCircle
-                  className="mt-0.5 h-5 w-5 shrink-0 text-whatsapp"
-                  aria-hidden="true"
-                />
+                <WhatsAppIcon variant="badge" className="mt-0.5 h-5 w-5 shrink-0" />
                 <div>
                   <p className="font-body text-label-sm font-bold text-on-surface-muted">
                     WhatsApp (Placeholder)

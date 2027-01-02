@@ -5,7 +5,6 @@ import {
   Compass,
   Info,
   Lightbulb,
-  MessageCircle,
 } from 'lucide-react';
 import {
   buildWhatsAppUrl,
@@ -18,6 +17,7 @@ import type { AppRoute } from '../components/Layout';
 import type { CatalogueCategory } from '../data/products';
 import { Reveal } from '../components/Reveal';
 import { SafeImage } from '../components/SafeImage';
+import { WhatsAppIcon } from '../components/WhatsAppIcon';
 
 const CATEGORY_MAP: Record<CategoryId, CatalogueCategory> = {
   'Home Sewing': 'Home Sewing Machines',
@@ -444,7 +444,7 @@ export function MachineGuidePage({ onNavigate }: MachineGuidePageProps) {
                         rel="noopener noreferrer"
                         className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md bg-whatsapp px-5 py-2.5 font-body text-label-lg font-bold text-on-whatsapp hover:opacity-90"
                       >
-                        <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                        <WhatsAppIcon className="h-4 w-4 shrink-0" />
                         <span>Ask Our Experts</span>
                       </a>
                     </div>

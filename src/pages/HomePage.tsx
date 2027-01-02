@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import {
   ArrowRight,
   BadgeCheck,
@@ -21,15 +20,12 @@ import {
   WHY_CHOOSE_ITEMS,
 } from '../data/catalog';
 import {
-  CATALOGUE_BRANDS,
-  CATALOGUE_CATEGORIES,
-  getProductsBySectionGroup,
-  PRODUCTS_DB,
-  type CatalogueCategory,
-  type ProductRecord,
-} from '../data/products';
+  HOME_PRODUCT_SECTIONS,
+  HOME_TRUSTED_BRANDS,
+} from '../data/homepageCatalogue';
+import type { CatalogueCategory } from '../data/products';
+import { CategoryProductCarousel } from '../components/CategoryProductCarousel';
 import type { AppRoute } from '../components/Layout';
-import { ProductCard } from '../components/ProductCard';
 import { Reveal, StaggerGroup, StaggerItem } from '../components/Reveal';
 import { SafeImage } from '../components/SafeImage';
 import { StoreLocationSection } from '../components/StoreLocationSection';
@@ -66,99 +62,39 @@ const COMPARISON_CATEGORY_MAP: Record<string, CatalogueCategory> = {
   Buttonhole: 'Buttonhole Machines',
 };
 
-interface ProductShelfProps {
-  title: string;
-  subtitle: string;
-  products: ProductRecord[];
-  viewAllLabel?: string;
-  onViewAll: () => void;
-  onViewProduct: (slug: string) => void;
-  bgClassName: 'bg-surface' | 'bg-surface-secondary';
-}
-
-function ProductShelf({
-  title,
-  subtitle,
-  products,
-  viewAllLabel = 'View All →',
-  onViewAll,
-  onViewProduct,
-  bgClassName,
-}: ProductShelfProps) {
-  if (products.length === 0) return null;
-
-  return (
-    <section className={`border-b border-outline py-12 lg:py-14 ${bgClassName}`}>
-      <div className="mx-auto max-w-7xl px-4 lg:px-6">
-        <Reveal className="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-          <div>
-            <h2 className="font-headline text-headline-lg-mobile font-bold text-primary md:text-headline-lg">
-              {title}
-            </h2>
-            <p className="mt-1 font-body text-body-md text-on-surface-muted">{subtitle}</p>
-          </div>
-          <button
-            type="button"
-            onClick={onViewAll}
-            className="w-fit font-body text-label-lg font-bold text-primary hover:underline cursor-pointer"
-          >
-            {viewAllLabel}
-          </button>
-        </Reveal>
-        <StaggerGroup
-          staggerDelay={0.07}
-          className="grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-4"
-        >
-          {products.map((product) => (
-            <StaggerItem key={product.id} className="h-full">
-              <ProductCard
-                product={product}
-                onViewDetails={onViewProduct}
-              />
-            </StaggerItem>
-          ))}
-        </StaggerGroup>
-      </div>
-    </section>
-  );
+function scrollToSection(sectionId: string) {
+  const el = document.getElementById(sectionId);
+  if (!el) return;
+  const prefersReduced =
+    typeof window !== 'undefined' &&
+    window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  el.scrollIntoView({
+    behavior: prefersReduced ? 'auto' : 'smooth',
+    block: 'start',
+  });
 }
 
 export function HomePage({ onNavigate }: HomePageProps) {
-  const [showAllCategories, setShowAllCategories] = useState(false);
-
-  const visibleCategories = showAllCategories
-    ? CATALOGUE_CATEGORIES
-    : CATALOGUE_CATEGORIES.slice(0, 8);
-
-  const popularProducts = PRODUCTS_DB.filter((p) => p.bestseller && p.featured).slice(0, 4);
-  const popularFallback =
-    popularProducts.length === 4
-      ? popularProducts
-      : PRODUCTS_DB.filter((p) => p.bestseller).slice(0, 4);
-
-  const homeMachines = getProductsBySectionGroup('home', 4);
-  const industrialMachines = getProductsBySectionGroup('industrial', 4);
-  const embroideryMachines = getProductsBySectionGroup('embroidery', 4);
-  const overlockMachines = getProductsBySectionGroup('overlock', 4);
-  const specialPurposeMachines = getProductsBySectionGroup('special-purpose', 4);
-  const accessoriesAndParts = getProductsBySectionGroup('accessories', 4);
-  const recentlyAdded = PRODUCTS_DB.filter((p) => p.recentlyAdded).slice(0, 4);
-
   const openProduct = (slug: string) => onNavigate({ page: 'product', slug });
 
   return (
     <>
-      {/* Hero Banner */}
+      {/* 1. Hero Banner (Preserved) */}
       <section className="border-b border-outline bg-surface">
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-4 py-10 lg:grid-cols-12 lg:px-6 lg:py-16">
-          <Reveal immediate direction="up" distance={16} className="flex flex-col gap-5 lg:col-span-6">
+          <Reveal
+            immediate
+            direction="up"
+            distance={16}
+            className="flex flex-col gap-5 lg:col-span-6"
+          >
             <div>
               <span className="inline-flex items-center rounded-sm bg-accent px-3 py-1 font-body text-label-sm font-bold text-on-accent">
                 Established 1989 • Nellore
               </span>
             </div>
             <h1 className="font-headline text-display-lg-mobile font-bold text-primary text-balance md:text-display-lg">
-              Your Perfect Sewing Partner Starts Here
+              Your Perfect Sewing Machine Dealer
             </h1>
             <p className="max-w-prose font-body text-body-lg text-on-surface text-pretty">
               Explore quality sewing machines, trusted brands and reliable service at Gopal
@@ -196,34 +132,58 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* Featured Brands */}
-      <section className="border-b border-outline bg-surface-secondary py-10">
+      {/* 2. Showroom Product Category Carousels (Directly below Hero) */}
+      {HOME_PRODUCT_SECTIONS.map((section) => (
+        <CategoryProductCarousel
+          key={section.id}
+          section={section}
+          onViewDetails={openProduct}
+        />
+      ))}
+
+      {/* 3. Our Trusted Brands */}
+      <section className="border-b border-outline bg-surface-secondary py-12 lg:py-14">
         <div className="mx-auto max-w-7xl px-4 lg:px-6">
-          <Reveal className="mb-6 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-            <h2 className="font-headline text-headline-lg-mobile font-bold text-primary md:text-headline-lg">
-              Featured Brands
-            </h2>
+          <Reveal className="mb-8 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+            <div>
+              <h2 className="font-headline text-headline-lg-mobile font-bold text-primary text-balance md:text-headline-lg">
+                Our Trusted Brands
+              </h2>
+              <div className="mt-2 h-[2px] w-12 bg-accent" aria-hidden="true" />
+            </div>
             <button
               type="button"
               onClick={() => onNavigate({ page: 'products' })}
-              className="w-fit font-body text-label-lg font-bold text-primary hover:underline cursor-pointer"
+              className="w-fit font-body text-label-lg font-bold text-primary hover:underline whitespace-nowrap shrink-0 cursor-pointer"
             >
-              Browse All Brands →
+              Browse All Products →
             </button>
           </Reveal>
+
           <StaggerGroup
-            staggerDelay={0.055}
-            className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5"
+            staggerDelay={0.03}
+            className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7"
           >
-            {CATALOGUE_BRANDS.map((brand) => (
+            {HOME_TRUSTED_BRANDS.map((brand) => (
               <StaggerItem key={brand.id}>
                 <button
                   type="button"
-                  onClick={() => onNavigate({ page: 'products', brand: brand.id })}
-                  className="flex min-h-[64px] w-full items-center justify-center rounded-md border border-outline bg-surface px-4 py-4 text-center transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-primary hover:shadow-sm motion-reduce:hover:translate-y-0 cursor-pointer"
+                  onClick={() => {
+                    if (brand.catalogueBrand) {
+                      onNavigate({ page: 'products', brand: brand.catalogueBrand });
+                    } else {
+                      scrollToSection(brand.targetSectionId);
+                    }
+                  }}
+                  aria-label={
+                    brand.catalogueBrand
+                      ? `Browse ${brand.name} products`
+                      : `Jump to ${brand.name} section`
+                  }
+                  className="flex h-[68px] w-full items-center justify-center rounded-md border border-outline bg-surface px-4 py-3 text-center transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-primary hover:shadow-sm motion-reduce:transition-none motion-reduce:hover:translate-y-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
-                  <span className="font-body text-title-md font-bold tracking-wider text-primary whitespace-nowrap">
-                    {brand.label}
+                  <span className="font-body text-title-md font-black tracking-[0.08em] uppercase text-primary whitespace-nowrap">
+                    {brand.name}
                   </span>
                 </button>
               </StaggerItem>
@@ -232,72 +192,18 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* Explore Our 12 Categories */}
+      {/* 4. Preserved Existing Homepage Sections */}
+
+      {/* Machine Type Comparison Spotlight */}
       <section className="border-b border-outline bg-surface py-12 lg:py-14">
         <div className="mx-auto max-w-7xl px-4 lg:px-6">
-          <Reveal className="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-            <div>
-              <h2 className="font-headline text-headline-lg-mobile font-bold text-primary md:text-headline-lg">
-                Explore Our Categories
-              </h2>
-              <p className="mt-1 font-body text-body-md text-on-surface-muted">
-                Browse {CATALOGUE_CATEGORIES.length} dedicated categories covering home, industrial,
-                embroidery, overlock, motors, accessories and spare parts.
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => setShowAllCategories((prev) => !prev)}
-              className="w-fit font-body text-label-lg font-bold text-primary hover:underline cursor-pointer"
-            >
-              {showAllCategories
-                ? 'Show First 8'
-                : `View All ${CATALOGUE_CATEGORIES.length} Categories →`}
-            </button>
-          </Reveal>
-          <StaggerGroup
-            staggerDelay={0.045}
-            className="grid grid-cols-2 items-stretch gap-5 sm:grid-cols-3 lg:grid-cols-4"
-          >
-            {visibleCategories.map((category) => (
-              <StaggerItem key={category.id} className="h-full">
-                <button
-                  type="button"
-                  onClick={() => onNavigate({ page: 'products', category: category.id })}
-                  className="group flex h-full w-full flex-col justify-between gap-3 rounded-md border border-outline bg-surface-secondary p-4 text-left transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-primary hover:bg-surface hover:shadow-md motion-reduce:hover:translate-y-0 cursor-pointer"
-                >
-                  <div className="aspect-[4/3] w-full overflow-hidden rounded-sm border border-outline bg-surface">
-                    <SafeImage
-                      src={category.image}
-                      alt={category.imageAlt}
-                      fallbackLabel={category.label}
-                      className="h-full w-full object-contain p-2 transition-transform duration-300 ease-out group-hover:scale-[1.03]"
-                    />
-                  </div>
-                  <div>
-                    <h3 className="font-body text-title-md font-bold text-primary">
-                      {category.label}
-                    </h3>
-                    <p className="mt-1 line-clamp-2 font-body text-body-md text-on-surface-muted">
-                      {category.bestFor}
-                    </p>
-                    <p className="mt-1.5 font-body text-label-sm font-bold text-primary">
-                      Explore Category →
-                    </p>
-                  </div>
-                </button>
-              </StaggerItem>
-            ))}
-          </StaggerGroup>
-
-          {/* Machine Type Comparison Spotlight */}
-          <Reveal delay={0.08} className="mt-10 rounded-md border border-outline bg-surface-secondary p-6">
+          <Reveal className="rounded-md border border-outline bg-surface-secondary p-6">
             <div className="mb-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
               <div>
-                <h3 className="flex items-center gap-2 font-headline text-headline-md font-bold text-primary">
-                  <BookOpen className="h-5 w-5 text-accent" aria-hidden="true" />
+                <h2 className="flex items-center gap-2 font-headline text-headline-md font-bold text-primary">
+                  <BookOpen className="h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
                   <span>Understanding Machine Types at a Glance</span>
-                </h3>
+                </h2>
                 <p className="mt-1 font-body text-body-md text-on-surface-muted">
                   Compare manual, electric, computerized, overlock, and direct-drive industrial
                   machines before visiting our store.
@@ -306,10 +212,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
               <button
                 type="button"
                 onClick={() => onNavigate({ page: 'guide' })}
-                className="inline-flex min-h-[40px] w-fit items-center gap-2 rounded-md bg-accent px-4 py-2 font-body text-label-sm font-bold text-on-accent transition-colors hover:bg-primary hover:text-on-primary whitespace-nowrap cursor-pointer"
+                className="inline-flex min-h-[40px] w-fit items-center gap-2 rounded-md bg-accent px-4 py-2 font-body text-label-sm font-bold text-on-accent transition-colors hover:bg-primary hover:text-on-primary whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <span>Open Full Machine Guide</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
               </button>
             </div>
             <div className="overflow-x-auto rounded-md border border-outline bg-surface">
@@ -363,39 +269,6 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* Popular Sewing Machines */}
-      <ProductShelf
-        title="Popular Sewing Machines"
-        subtitle="Customer favorites across home tailoring, boutiques, and industrial setups."
-        products={popularFallback}
-        viewAllLabel="View Full Catalogue →"
-        onViewAll={() => onNavigate({ page: 'products' })}
-        onViewProduct={openProduct}
-        bgClassName="bg-surface-secondary"
-      />
-
-      {/* Home Sewing Machines */}
-      <ProductShelf
-        title="Home Sewing Machines"
-        subtitle="Reliable domestic electric and multi-stitch models from Usha, Singer, and Brother."
-        products={homeMachines}
-        viewAllLabel="View All Home Machines →"
-        onViewAll={() => onNavigate({ page: 'products', category: 'Home Sewing Machines' })}
-        onViewProduct={openProduct}
-        bgClassName="bg-surface"
-      />
-
-      {/* Industrial Sewing Machines */}
-      <ProductShelf
-        title="Industrial Sewing Machines"
-        subtitle="High-speed direct-drive lockstitch machines from Jack and Usha."
-        products={industrialMachines}
-        viewAllLabel="View All Industrial →"
-        onViewAll={() => onNavigate({ page: 'products', category: 'Industrial Sewing Machines' })}
-        onViewProduct={openProduct}
-        bgClassName="bg-surface-secondary"
-      />
-
       {/* Dark Promotional Banner */}
       <section className="bg-primary text-on-primary">
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-4 py-12 lg:grid-cols-12 lg:px-6 lg:py-16">
@@ -433,61 +306,6 @@ export function HomePage({ onNavigate }: HomePageProps) {
           </Reveal>
         </div>
       </section>
-
-      {/* Embroidery Machines */}
-      <ProductShelf
-        title="Embroidery Machines"
-        subtitle="Single-head, multi-needle, and double-head solutions for bridal blouses and logos."
-        products={embroideryMachines}
-        viewAllLabel="View All Embroidery →"
-        onViewAll={() => onNavigate({ page: 'products', category: 'Embroidery Machines' })}
-        onViewProduct={openProduct}
-        bgClassName="bg-surface"
-      />
-
-      {/* Overlock Machines */}
-      <ProductShelf
-        title="Overlock Machines"
-        subtitle="3-thread, 4-thread, and 5-thread sergers from Jack and allied brands."
-        products={overlockMachines}
-        viewAllLabel="View All Overlock →"
-        onViewAll={() => onNavigate({ page: 'products', category: 'Overlock Machines' })}
-        onViewProduct={openProduct}
-        bgClassName="bg-surface-secondary"
-      />
-
-      {/* Special-Purpose Machines */}
-      <ProductShelf
-        title="Special-Purpose Machines"
-        subtitle="Zigzag, buttonhole, button-stitching, bartack, walking-foot, and finishing units."
-        products={specialPurposeMachines}
-        viewAllLabel="View Buttonhole & Specialty →"
-        onViewAll={() => onNavigate({ page: 'products', category: 'Buttonhole Machines' })}
-        onViewProduct={openProduct}
-        bgClassName="bg-surface"
-      />
-
-      {/* Sewing Machine Accessories & Spares */}
-      <ProductShelf
-        title="Sewing Machine Accessories & Parts"
-        subtitle="Servo motors, direct-drive units, bobbin cases, needles, presser feet, belts, and oil."
-        products={accessoriesAndParts}
-        viewAllLabel="View All Accessories →"
-        onViewAll={() => onNavigate({ page: 'products', category: 'Sewing Machine Accessories' })}
-        onViewProduct={openProduct}
-        bgClassName="bg-surface-secondary"
-      />
-
-      {/* Recently Added Products */}
-      <ProductShelf
-        title="Recently Added Products"
-        subtitle="Fresh additions now available for store enquiry and order booking."
-        products={recentlyAdded}
-        viewAllLabel="Sort by Recently Added →"
-        onViewAll={() => onNavigate({ page: 'products', sort: 'recent' })}
-        onViewProduct={openProduct}
-        bgClassName="bg-surface"
-      />
 
       {/* Services */}
       <section className="border-b border-outline bg-surface-secondary py-12 lg:py-14">

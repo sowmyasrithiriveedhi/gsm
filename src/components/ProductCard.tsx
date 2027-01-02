@@ -1,7 +1,7 @@
-import { MessageCircle } from 'lucide-react';
 import { getProductWhatsAppUrl } from '../config/store';
 import { formatProductPrice, type ProductRecord } from '../data/products';
 import { SafeImage } from './SafeImage';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 interface ProductCardProps {
   product: ProductRecord;
@@ -107,7 +107,7 @@ export function ProductCard({ product, onViewDetails, showTag = true }: ProductC
           rel="noopener noreferrer"
           className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-md bg-whatsapp px-3 py-2 font-body text-label-sm font-bold text-on-whatsapp transition-opacity duration-150 hover:opacity-90 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-whatsapp"
         >
-          <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <WhatsAppIcon className="h-4 w-4 shrink-0" />
           <span>WhatsApp</span>
         </a>
       </footer>
